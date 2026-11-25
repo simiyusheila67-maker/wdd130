@@ -3,6 +3,8 @@
     --text-color: #222222;
     --section-bg: #f5f5f5;
     --link-color: #2a1a5e;
+    --button-color: #3b2a85;
+    --button-text: #ffffff;
 }
 
 * {
@@ -49,7 +51,8 @@ header nav a {
     font-weight: bold;
 }
 
-header nav a:hover {
+header nav a:hover,
+header nav a:focus-visible {
     text-decoration: underline;
 }
 
@@ -103,7 +106,7 @@ main h2 {
     margin: 0 auto;
 }
 
-/* Adventures: five figures across the section */
+/* Gallery: figures across the section (adventures, staff) */
 .gallery {
     display: flex;
     flex-wrap: wrap;
@@ -125,6 +128,20 @@ main h2 {
     text-align: center;
     font-weight: bold;
     padding-top: 0.5rem;
+}
+
+/* Staff portraits: square, centered, faces kept in view */
+.gallery.staff {
+    justify-content: center;
+}
+
+.gallery.staff figure {
+    flex: 0 1 220px;
+}
+
+.gallery.staff img {
+    height: 220px;
+    object-position: center top;
 }
 
 /* Footer: text left, social icons right */
@@ -151,7 +168,91 @@ footer {
     display: block;
 }
 
-@media (max-width: 600px) {
+/* Contact page: company info */
+.company-info {
+    text-align: center;
+}
+
+.company-info h1 {
+    margin-bottom: 0.5rem;
+}
+
+.company-info address,
+.company-info p {
+    font-weight: bold;
+}
+
+.company-info address {
+    font-style: normal;
+}
+
+/* Contact page: map + form side by side */
+main section.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.contact-layout iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border: 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.5rem;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.form-column,
+.form-check {
+    margin-bottom: 1rem;
+}
+
+.form-column label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.contact-layout fieldset {
+    border: 0;
+}
+
+.contact-layout legend {
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.contact-layout input[type="text"],
+.contact-layout input[type="email"],
+.contact-layout textarea {
+    width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+}
+
+.contact-layout button {
+    width: 100%;
+    background-color: var(--button-color);
+    color: var(--button-text);
+    font-size: 1.1rem;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.contact-layout button:hover,
+.contact-layout button:focus-visible {
+    background-color: var(--link-color);
+}
+
+/* Small screens */
+@media (max-width: 700px) {
     header {
         grid-template-columns: 1fr;
         justify-items: center;
@@ -160,5 +261,10 @@ footer {
     .navigation {
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    main section.contact-layout,
+    .form-row {
+        grid-template-columns: 1fr;
     }
 }
