@@ -18,6 +18,11 @@ body {
     color: var(--text-color);
 }
 
+/* Links inside the page content */
+main a {
+    color: var(--link-color);
+}
+
 /* Header: grid for logo + nav */
 header {
     display: grid;
@@ -71,6 +76,8 @@ header nav a:focus-visible {
     top: 10%;
     width: 100%;
     text-align: center;
+    color: white;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .hero article {
@@ -220,6 +227,7 @@ main section.contact-layout {
 
 .contact-layout fieldset {
     border: 0;
+    min-width: 0;
 }
 
 .contact-layout legend {
@@ -233,6 +241,11 @@ main section.contact-layout {
     width: 100%;
     padding: 0.5rem;
     font: inherit;
+}
+
+.contact-layout textarea {
+    display: block;
+    resize: vertical;
 }
 
 .contact-layout button {
@@ -263,8 +276,26 @@ main section.contact-layout {
         justify-content: center;
     }
 
+    /* Stack the hero instead of overlapping the photo */
+    .hero h1 {
+        position: static;
+        padding: 1rem 0;
+        color: var(--text-color);
+        text-shadow: none;
+    }
+
+    .hero article {
+        position: static;
+        border-radius: 0;
+    }
+
     main section.contact-layout,
     .form-row {
         grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 0.75rem;
     }
 }
