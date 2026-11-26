@@ -60,3 +60,62 @@
             <iframe title="Map showing Karura Ridge Estate, Nairobi"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.796257444772!2d36.74338855!3d-1.196032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f23e8b6718877%3A0xc0c4648d593c29c1!2sKarura%20Ridge%20Estate!5e0!3m2!1sen!2ske!4v1795627012973!5m2!1sen!2ske"
               width="600" height="450" allowfullscreen="" loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+            <form action="#" method="post">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+
+                <fieldset class="form-column">
+                    <legend>Purpose of your message</legend>
+                    <label><input type="radio" id="purpose-general" name="purpose" value="general"
+                          checked> General
+                        Inquiry</label>
+                    <label><input type="radio" id="purpose-reservation" name="purpose"
+                          value="reservation"> Reservation
+                        Question</label>
+                    <label><input type="radio" id="purpose-website" name="purpose" value="website">
+                        Website
+                        Suggestion</label>
+                </fieldset>
+
+                <div class="form-column">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+
+                <div class="form-check">
+                    <label><input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                        Please subscribe me
+                        to the monthly newsletter</label>
+                </div>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Exciting Expeditions | Sheila Simiyu</p>
+        <nav class="socialmedia" aria-label="Social media">
+            <a href="https://facebook.com">
+                <img src="images/facebook.svg" alt="Facebook">
+            </a>
+            <a href="https://linkedin.com">
+                <img src="images/linkedin.svg" alt="LinkedIn">
+            </a>
+            <a href="https://instagram.com">
+                <img src="images/instagram.svg" alt="Instagram">
+            </a>
+        </nav>
+    </footer>
+</body>
+
+</html>
