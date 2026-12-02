@@ -61,7 +61,12 @@ header nav a:focus-visible {
     text-decoration: underline;
 }
 
-/* Hero */
+/* Mark the current page in the navigation */
+header nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+/* Hero (About page) */
 .hero {
     position: relative;
 }
@@ -75,8 +80,10 @@ header nav a:focus-visible {
     position: absolute;
     top: 10%;
     width: 100%;
+    padding: 0.5rem;
     text-align: center;
     color: white;
+    background-color: rgba(0, 0, 0, 0.6);
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
@@ -264,7 +271,244 @@ main section.contact-layout {
     background-color: var(--link-color);
 }
 
-/* Small screens */
+/* ===================================================== */
+/* Home and Trips pages                                  */
+/* ===================================================== */
+
+/* Call-to-action button */
+main a.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--button-color);
+    color: var(--button-text);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+main a.button:hover,
+main a.button:focus-visible {
+    background-color: var(--link-color);
+}
+
+/* ---------- Home: hero (heading positioned with position: absolute) ---------- */
+main section.home-hero {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+}
+
+.home-hero img {
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: cover;
+    display: block;
+}
+
+.home-hero .hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 700px;
+    padding: 1.25rem;
+    text-align: center;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 10px;
+}
+
+.home-hero .hero-text h1 {
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Home: CSS grid ---------- */
+main section.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 1.5rem auto;
+    background-color: transparent;
+}
+
+.home-grid h2 {
+    text-align: left;
+}
+
+.home-grid p {
+    margin-bottom: 0.75rem;
+}
+
+.home-grid ul {
+    padding-left: 1.25rem;
+}
+
+.home-intro,
+.home-offer {
+    padding: 1rem;
+    background-color: var(--section-bg);
+    border-radius: 10px;
+}
+
+.home-intro {
+    grid-column: 1 / 3;
+}
+
+.home-offer {
+    grid-column: 2 / 4;
+}
+
+.home-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+.home-photo figcaption {
+    padding-top: 0.5rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.home-cta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+
+.home-cta h2 {
+    text-align: center;
+}
+
+/* ---------- Home: newsletter ---------- */
+main section.newsletter {
+    max-width: 600px;
+    margin: 1.5rem auto;
+    border-radius: 10px;
+}
+
+.newsletter p {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.newsletter input[type="text"],
+.newsletter input[type="email"] {
+    width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+}
+
+.newsletter button {
+    width: 100%;
+    background-color: var(--button-color);
+    color: var(--button-text);
+    font-size: 1.1rem;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.newsletter button:hover,
+.newsletter button:focus-visible {
+    background-color: var(--link-color);
+}
+
+/* ---------- Trips ---------- */
+main section.trips-intro {
+    text-align: center;
+}
+
+.trips-intro p {
+    max-width: 700px;
+    margin: 0 auto 0.75rem;
+}
+
+main section.trip-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 1.5rem auto;
+    background-color: transparent;
+}
+
+.trip-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--section-bg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.trip-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.trip-details {
+    padding: 1rem;
+}
+
+.trip-details h2 {
+    text-align: left;
+}
+
+.trip-details p {
+    margin-bottom: 0.5rem;
+}
+
+main section.trip-table {
+    max-width: 1100px;
+    margin: 1.5rem auto;
+    overflow-x: auto;
+}
+
+.trip-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.trip-table caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    font-style: italic;
+}
+
+.trip-table th,
+.trip-table td {
+    padding: 0.75rem;
+    border: 1px solid #bbbbbb;
+    text-align: left;
+}
+
+.trip-table thead th {
+    background-color: var(--button-color);
+    color: var(--button-text);
+}
+
+.trip-table tbody tr:nth-child(even) {
+    background-color: var(--section-bg);
+}
+
+/* ===================================================== */
+/* Small screens (all pages)                             */
+/* ===================================================== */
 @media (max-width: 700px) {
     header {
         grid-template-columns: 1fr;
@@ -276,17 +520,40 @@ main section.contact-layout {
         justify-content: center;
     }
 
-    /* Stack the hero instead of overlapping the photo */
+    /* Stack the About hero instead of overlapping the photo */
     .hero h1 {
         position: static;
         padding: 1rem 0;
         color: var(--text-color);
+        background-color: transparent;
         text-shadow: none;
     }
 
     .hero article {
         position: static;
         border-radius: 0;
+    }
+
+    /* Stack the Home hero heading under the image */
+    .home-hero .hero-text {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: none;
+        border-radius: 0;
+        color: var(--text-color);
+        background-color: var(--section-bg);
+    }
+
+    /* Home grid becomes one column */
+    main section.home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-intro,
+    .home-offer,
+    .home-cta {
+        grid-column: auto;
     }
 
     main section.contact-layout,
